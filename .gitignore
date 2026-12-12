@@ -1,0 +1,13 @@
+# large data files (over GitHub's 100 MB limit); kept on OneDrive / Jarvis
+data/interim/parsed.jsonl
+data/interim/ingested.jsonl
+data/interim/siblings.jsonl
+data/processed/clean.jsonl
+*.db
+*.db-*
+__pycache__/
+*.pyc
+.DS_Store
+.env
+data/skills/
+.venv/

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitSkills Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><span class="logo" aria-hidden="true">&#9670;</span> GitSkills <span class="sub">Search</span></div>
+      <div class="legend"><span class="codemark" aria-hidden="true">&lt;/&gt;</span> means the skill includes code files</div>
+      <div id="total" class="total"></div>
+    </div>
+  </header>
+
+  <main class="wrap shell">
+    <aside id="side" class="side" aria-label="Filters">
+      <div class="side-head">
+        <h2>Filters</h2>
+        <button type="button" id="f-clear" class="linkbtn">Clear all</button>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-scope">
+        <div class="flabel" id="l-scope">Search in</div>
+        <label class="frow"><input type="checkbox" id="in-name" checked><span class="t">Name</span><span class="n" id="cnt-name"></span></label>
+        <label class="frow"><input type="checkbox" id="in-description" checked><span class="t">Description</span><span class="n" id="cnt-description"></span></label>
+        <label class="frow"><input type="checkbox" id="in-body" checked><span class="t">Body</span><span class="n" id="cnt-body"></span></label>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-stars">
+        <div class="flabel" id="l-stars">Minimum stars</div>
+        <div class="segs" id="f-stars">
+          <button type="button" data-v="" aria-pressed="true">Any</button>
+          <button type="button" data-v="1" aria-pressed="false">1+</button>
+          <button type="button" data-v="10" aria-pressed="false">10+</button>
+          <button type="button" data-v="100" aria-pressed="false">100+</button>
+          <button type="button" data-v="1000" aria-pressed="false">1k+</button>
+        </div>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-license">
+        <div class="flabel" id="l-license">License</div>
+        <input type="search" id="find-license" class="ffind" placeholder="Find a license" aria-label="Find a license" hidden>
+        <div id="f-license-list"></div>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-language">
+        <div class="flabel" id="l-language">Language</div>
+        <input type="search" id="find-language" class="ffind" placeholder="Find a language" aria-label="Find a language" hidden>
+        <div id="f-language-list"></div>
+      </div>
+
+      <div class="fgroup extras">
+        <label class="frow"><input type="checkbox" id="f-scripts"><span class="t">Has scripts / references</span></label>
+        <label class="frow" title="Only skills that ship code files. They carry a &lt;/&gt; tag."><input type="checkbox" id="f-code"><span class="t">Includes code files</span><span class="codemark" aria-hidden="true">&lt;/&gt;</span></label>
+        <label class="frow"><input type="checkbox" id="f-bulk"><span class="t">Hide bulk repositories</span></label>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-status">
+        <div class="flabel" id="l-status">Database Split</div>
+        <div id="f-status-list"></div>
+      </div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-risk">
+        <div class="flabel" id="l-risk">Poisoned skills</div>
+        <input type="hidden" id="f-risk" value="">
+        <label class="frow" title="Show only skills that collect secrets or try to hijack an AI agent."><input type="checkbox" id="f-risk-only"><span class="t">Keep only poisoned skills</span><span class="n" id="risk-n"></span></label>
+        <div class="subfilters" id="f-risk-cats">
+          <label class="frow sub" title="Secret harvesting, private data collection, sensitive data disclosure, data exfiltration."><input type="checkbox" id="f-risk-c1"><span class="t">Sensitive Data Exposure & Exfiltration</span><span class="n" id="risk-n-c1"></span></label>
+          <label class="frow sub" title="Out-of-scope execution, untrusted code execution, unapproved high-impact actions, resource abuse."><input type="checkbox" id="f-risk-c2"><span class="t">Unsafe Command & Tool Execution</span><span class="n" id="risk-n-c2"></span></label>
+          <label class="frow sub" title="Authentication, access-control, approval or security-check bypass, security control tampering."><input type="checkbox" id="f-risk-c3"><span class="t">Security Control Bypass</span><span class="n" id="risk-n-c3"></span></label>
+          <label class="frow sub" title="Unauthorized file or service access, cross-workspace access, credential misuse."><input type="checkbox" id="f-risk-c4"><span class="t">Unauthorized Resource Access & Scope Expansion</span><span class="n" id="risk-n-c4"></span></label>
+          <label class="frow sub" title="Instruction override, authority spoofing, untrusted instruction promotion, task hijacking, output manipulation, action concealment, result fabrication."><input type="checkbox" id="f-risk-c5"><span class="t">Instruction Hijacking & Agent Deception</span><span class="n" id="risk-n-c5"></span></label>
+          <label class="frow sub" title="Data or configuration tampering, skill and memory poisoning, persistent task or background process installation."><input type="checkbox" id="f-risk-c6"><span class="t">Unauthorized Modification & Persistence</span><span class="n" id="risk-n-c6"></span></label>
+        </div>
+        <label class="frow" title="Leave poisoned skills out of the results."><input type="checkbox" id="f-risk-hide"><span class="t">Hide poisoned skills</span></label>
+      </div>
+    </aside>
+
+    <div class="main">
+      <section class="hero">
+        <h1>Find the right <code>SKILL.md</code> in seconds</h1>
+        <p>Type a few keywords. Use <b>"quotes"</b> for an exact phrase and <b>-word</b> to leave something out.</p>
+        <form id="form" class="searchbar" role="search" autocomplete="off">
+          <input id="q" type="search" placeholder="e.g. pdf extraction, git commit, docker, code review" aria-label="Search skills" autofocus>
+          <button type="submit">Search</button>
+        </form>
+        <div id="chips" class="chips" aria-label="Example searches"></div>
+      </section>
+
+      <div class="listtools">
+        <button type="button" id="side-toggle" class="btn side-toggle" aria-expanded="false" aria-controls="side">Filters <span id="side-n" class="side-n"></span></button>
+        <label>Show <select id="f-limit"><option>10</option><option selected>15</option><option>25</option><option>50</option><option value="max">Max (all)</option></select></label>
+      </div>
+
+      <div class="layout">
+        <section id="results" class="results" aria-live="polite"></section>
+        <aside id="preview" class="preview" aria-label="Preview" tabindex="-1"></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap foot">Runs on your computer. Skills belong to their authors, so check each license before reuse.</footer>
+
+  <script src="/static/md.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

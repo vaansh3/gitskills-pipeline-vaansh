@@ -1,0 +1,16 @@
+{
+  "total": 13000,
+  "fm_none": 1129,
+  "name_heading": 1235,
+  "desc_missing": 116,
+  "has_sections": 12638,
+  "bad_unicode_fixed": 0,
+  "fm_yaml": 11549,
+  "name_frontmatter": 11690,
+  "desc_frontmatter": 11786,
+  "desc_body": 1091,
+  "fm_recovered": 322,
+  "name_folder": 68,
+  "name_database": 7,
+  "desc_database": 7
+}

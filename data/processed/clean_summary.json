@@ -1,0 +1,13 @@
+{
+  "kept": 12527,
+  "removed": 473,
+  "removed_by_reason": {
+    "stub": 253,
+    "test_or_vendor_path": 24,
+    "malicious_sample": 22,
+    "duplicate": 174
+  },
+  "duplicates_kept_for_search": 174,
+  "bulk_repos": 18,
+  "skills_in_bulk_repos": 2521
+}
